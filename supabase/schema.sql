@@ -67,7 +67,8 @@ drop policy if exists "Admins delete messages" on public.messages;
 create policy "Admins delete messages" on public.messages
   for delete to authenticated using (public.is_admin());
 
--- Every new message needs a real-looking address. Also stops floods: 5 an hour from one address, 60 in total.
+-- Every new message needs a real-looking address. Also stops floods: 5 an hour from one address, 300 in total.
+-- The total is high on purpose. Anyone can type any address, so a low total would let one person block the form for all.
 create or replace function public.check_message()
 returns trigger
 language plpgsql security definer
@@ -81,12 +82,15 @@ begin
     raise sqlstate 'PT400' using message = 'That is not an email address.';
   end if;
 
+  -- One at a time, so messages sent at the same moment can't slip past the count.
+  perform pg_advisory_xact_lock(hashtext('public.messages'));
+
   select count(*), count(*) filter (where lower(email) = lower(new.email))
     into total, from_sender
     from public.messages
     where created_at > now() - interval '1 hour';
 
-  if total >= 60 or from_sender >= 5 then
+  if total >= 300 or from_sender >= 5 then
     raise sqlstate 'PT429' using message = 'Too many messages. Try again later.';
   end if;
   return new;
