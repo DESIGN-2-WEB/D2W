@@ -1,0 +1,367 @@
+/* =====================================================================
+   All other public pages.
+   Colours, buttons, forms and headings live in app/globals.css.
+   ===================================================================== */
+
+/* --- Registration certificates --- */
+.certificates {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.certificates > li {
+  display: grid;
+}
+
+.certificate {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.certificate-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--brand-text);
+  overflow: hidden;
+}
+
+.certificate-picture img {
+  object-fit: contain;
+}
+
+.certificate-text {
+  padding: 1.25rem 0.5rem 0.5rem;
+}
+
+.certificate h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.certificate p {
+  color: var(--muted);
+}
+
+.certificate .certificate-number {
+  margin-top: 0.75rem;
+  color: var(--fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.certificate-empty,
+.certificate-empty .certificate-picture {
+  border: 1px dashed var(--border-strong);
+}
+
+.certificate-empty .certificate-picture {
+  color: var(--muted);
+}
+
+.certificate .certificate-note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* --- What we build page --- */
+.heading-1 + .lead {
+  margin-top: 1rem;
+}
+
+.services-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+
+@media (min-width: 621px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Seven services in rows of two, three and two. */
+@media (min-width: 961px) {
+  .services-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .services-grid > :nth-child(n) {
+    grid-column: span 3;
+  }
+
+  .services-grid > :is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+    grid-column: span 2;
+  }
+}
+
+.tilt-card {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+
+.tilt-card > * {
+  transform: translateZ(24px);
+}
+
+.service-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  scroll-margin-top: 92px;
+}
+
+.service-card:hover,
+.service-card:target {
+  border-color: var(--brand-text);
+}
+
+.service-card > svg {
+  color: var(--brand-text);
+  margin-bottom: 1.25rem;
+}
+
+.service-card h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.service-card > p {
+  color: var(--muted);
+}
+
+.service-card .perks {
+  margin-top: 1.25rem;
+}
+
+/* --- Text beside a 3D scene: about, catalog, 404 and error pages --- */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.split-scene {
+  height: clamp(360px, 42vw, 540px);
+}
+
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split-scene {
+    height: 88vw;
+    max-height: 420px;
+    order: -1;
+  }
+}
+
+/* --- Catalog page --- */
+.status-copy .button-row {
+  margin-top: 2rem;
+}
+
+.catalog-copy .button-row {
+  margin: 2rem 0 1rem;
+}
+
+.catalog-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+/* --- Text pages --- */
+.prose {
+  max-width: 720px;
+}
+
+.prose h1 {
+  margin-bottom: 1rem;
+}
+
+.prose .lead {
+  margin-bottom: 1.5rem;
+}
+
+.prose h2 {
+  font-size: 1.3rem;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.prose :is(p, li):not(.lead) {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prose .button-row {
+  margin-top: 2.25rem;
+}
+
+.prose .updated {
+  margin-bottom: 1.5rem;
+}
+
+.prose .contact-email {
+  margin-top: 1.5rem;
+}
+
+.prose a:not(.btn),
+.page-next a,
+.consent a,
+.inline-settings button {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-settings button {
+  min-height: 44px;
+  margin-top: 0.5rem;
+}
+
+.page-next {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose td {
+  color: var(--muted);
+}
+
+/* --- Contact --- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.contact-layout .form {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- FAQ --- */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 760px;
+  margin-top: 2rem;
+}
+
+.faq-item {
+  interpolate-size: allow-keywords;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 1.35rem;
+  transition: border-color 0.2s;
+}
+
+.faq-item[open] {
+  border-color: var(--border-strong);
+}
+
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.3s var(--ease), content-visibility 0.3s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  height: auto;
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 60px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  font-weight: 300;
+  transition: transform 0.25s;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item p {
+  padding-bottom: 1.2rem;
+  color: var(--muted);
+  line-height: 1.7;
+}

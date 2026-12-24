@@ -1,0 +1,614 @@
+/* =====================================================================
+   Home page.
+   Colours, buttons, forms and headings live in app/globals.css.
+   ===================================================================== */
+
+/* --- Hero --- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: min(calc(100dvh - 68px - 6rem), 760px);
+  padding-block: 2rem;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: clamp(2.75rem, 5.3vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand), var(--brand-shine), var(--brand));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+.hero .lead {
+  margin-bottom: 2.25rem;
+}
+
+.hero-scene {
+  align-self: stretch;
+  min-height: 480px;
+  margin-right: clamp(-6rem, calc((1200px - 100vw) / 2), -0.5rem);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 2.5rem 1.5rem;
+  }
+
+  .hero-scene {
+    min-height: 0;
+    height: clamp(330px, 88vw, 520px);
+    margin-inline: -1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* --- Trust strip --- */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.trust-item svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.trust-item span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* --- Services showcase --- */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.showcase-stage {
+  position: sticky;
+  top: 92px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.showcase-stage .scene {
+  height: clamp(420px, 44vw, 560px);
+}
+
+.showcase-list {
+  list-style: none;
+}
+
+.showcase-list > li {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.showcase-list > li > button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.showcase-list > li.open > button {
+  color: var(--fg);
+}
+
+/* Only with a mouse: on a touch screen the highlight would stay after a tap. */
+@media (hover: hover) {
+  .showcase-list > li > button:hover {
+    color: var(--fg);
+  }
+}
+
+.showcase-list svg {
+  flex-shrink: 0;
+}
+
+.showcase-list > li.open > button svg {
+  color: var(--brand-text);
+}
+
+.showcase-panel {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: height 0.35s var(--ease), opacity 0.25s;
+}
+
+.showcase-panel > div {
+  padding-left: 2.25rem;
+}
+
+.showcase-list > li.open .showcase-panel {
+  height: var(--panel-height, auto);
+  opacity: 1;
+}
+
+/* How long the open service has left. When the line is full, the next one opens. */
+.showcase-timer {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--brand-text);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.showcase-pause {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.showcase-pause:hover {
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-timer {
+    animation: showcase-timer 20s linear;
+  }
+
+  /* It also waits while someone is turning the model. */
+  .showcase.is-paused .showcase-timer,
+  .showcase:has(.scene:active) .showcase-timer {
+    animation-play-state: paused;
+  }
+
+  .showcase-pause {
+    display: grid;
+  }
+}
+
+@keyframes showcase-timer {
+  to { transform: scaleX(1); }
+}
+
+.showcase-panel .perks {
+  padding: 1rem 0 1.5rem;
+}
+
+.perks {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.perks svg {
+  flex-shrink: 0;
+  color: var(--brand-text);
+}
+
+@media (max-width: 900px) {
+  .showcase {
+    gap: 1.5rem;
+  }
+
+  .showcase-stage .scene {
+    height: 340px;
+  }
+
+  .showcase-list > li > button {
+    font-size: 1.1rem;
+  }
+
+  .showcase-panel > div {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase-stage {
+    position: relative;
+    top: auto;
+    scroll-margin-top: 84px;
+  }
+
+  .showcase-stage .scene {
+    height: 280px;
+  }
+
+  .showcase-list > li > button {
+    min-height: 56px;
+  }
+}
+
+/* --- How it works --- */
+.process-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  /* Not "hidden": that would cut the layers off from the page's scrolling. */
+  overflow: clip;
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--brand-text);
+  color: var(--brand-text);
+  font-weight: 700;
+}
+
+.steps h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.steps p {
+  color: var(--muted);
+}
+
+/* One screen in four layers, seen from above at an angle. */
+.layers {
+  --spread: 92px;
+  display: grid;
+  place-items: center;
+  height: 560px;
+  perspective: 1500px;
+}
+
+.layers-stack {
+  position: relative;
+  width: min(310px, 62vw);
+  aspect-ratio: 1.35;
+  transform: translateY(110px) rotateX(58deg) rotateZ(-38deg);
+  transform-style: preserve-3d;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr 3fr 3fr / 1fr 1.4fr 1.4fr;
+  gap: 7%;
+  padding: 6%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(24, 24, 29, 0.86);
+}
+
+.layer > * {
+  border-radius: 6px;
+}
+
+.layer b { grid-column: 1 / -1; }
+.layer > i:nth-of-type(1) { grid-row: 2 / 4; }
+
+.layer-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 14%;
+  padding: 11% 10%;
+}
+
+.layer-1 i {
+  height: 7%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.layer-1 i:nth-child(2) { width: 72%; }
+.layer-1 i:nth-child(3) { width: 88%; }
+.layer-1 i:nth-child(4) { width: 46%; }
+
+.layer-2 > * { border: 2px dashed rgba(255, 255, 255, 0.55); }
+.layer-2 { transform: translateZ(var(--spread)); }
+
+.layer-3 > * { background: rgba(255, 255, 255, 0.24); }
+.layer-3 { transform: translateZ(calc(var(--spread) * 2)); }
+
+.layer-4 {
+  transform: translateZ(calc(var(--spread) * 3));
+  background: #f4f4f7;
+  border-color: var(--border-strong);
+}
+
+.layer-4 b { background: #ff0033; }
+.layer-4 > i { background: #d6d6de; }
+.layer-4 > i:nth-of-type(1) { background: #26262d; }
+.layer-4 > i:nth-of-type(4) { background: #ff0033; }
+
+/* Starts as one ordinary screen. Scrolling tilts it and pulls the layers apart; scrolling back closes it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layers {
+      view-timeline: --layers;
+    }
+
+    .layers-stack,
+    .layer:not(.layer-1) {
+      animation: tilt linear both;
+      animation-timeline: --layers;
+      animation-range: contain 0% contain 55%;
+    }
+
+    .layer:not(.layer-1) {
+      animation-name: lift;
+    }
+  }
+}
+
+@keyframes tilt {
+  from {
+    transform: translateY(0) rotateX(0deg) rotateZ(0deg);
+    scale: 1.15;
+  }
+}
+
+@keyframes lift {
+  from { transform: translateZ(2px); }
+}
+
+@media (max-width: 900px) {
+  .process-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layers {
+    --spread: 64px;
+    height: 380px;
+  }
+
+  .layers-stack {
+    transform: translateY(72px) rotateX(58deg) rotateZ(-38deg);
+  }
+}
+
+/* --- Client logos and reviews --- */
+.client-strip {
+  position: relative;
+}
+
+/* Logos slide on the page itself and fade out at both edges. */
+.logo-strip {
+  margin-top: 1rem;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.logo-strip ul {
+  list-style: none;
+  display: flex;
+  width: max-content;
+  animation: slide-logos linear infinite;
+}
+
+.logo-strip:is(:hover, .is-paused) ul {
+  animation-play-state: paused;
+}
+
+.logo-strip li {
+  position: relative;
+  flex: none;
+  width: 220px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  padding: 0 1.5rem;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.logo-strip button {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.logo-strip button:focus-visible {
+  outline-offset: -4px;
+}
+
+.logo-strip img {
+  object-fit: contain;
+  padding: 1.75rem;
+  filter: var(--logo-filter);
+}
+
+/* The two runs are the same width, so half the strip is exactly one run. */
+@keyframes slide-logos {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 620px) {
+  .logo-strip li {
+    width: 160px;
+    height: 92px;
+  }
+
+  .logo-strip img {
+    padding: 1.25rem;
+  }
+}
+
+/* Without motion: each logo once, all in view. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip ul {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .logo-strip li[aria-hidden] {
+    display: none;
+  }
+}
+
+/* A client's review, under the logo it belongs to. */
+.review {
+  --width: min(24rem, calc(100% - 2rem));
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: clamp(1rem, calc(var(--x) - var(--width) / 2), calc(100% - var(--width) - 1rem));
+  width: var(--width);
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  animation: review-in 0.25s var(--ease);
+}
+
+@keyframes review-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+.review figcaption {
+  display: grid;
+}
+
+.review figcaption span {
+  color: var(--muted);
+}
+
+/* --- Closing band --- */
+.closing {
+  padding-bottom: 0;
+}
+
+.closing-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background: var(--brand-deep);
+  color: var(--on-brand);
+}
+
+.closing-band p {
+  margin-top: 0.5rem;
+  max-width: 44ch;
+  font-size: 1.1rem;
+}
+
+.closing-band .btn {
+  border-color: var(--on-brand);
+  color: var(--on-brand);
+}
+
+.closing-band .btn:first-child {
+  background: var(--on-brand);
+  color: #1d1d1f;
+}
+
+.closing-band .btn:focus-visible {
+  outline-color: var(--on-brand);
+}
